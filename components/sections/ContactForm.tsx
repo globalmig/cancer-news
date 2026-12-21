@@ -1,4 +1,7 @@
+'use client';
+
 import Image from 'next/image';
+import { type FormEvent, useState } from 'react';
 
 import { Button } from '@/components/common/Button';
 import { buttonVariants } from '@/components/common/button-variants';
@@ -22,6 +25,7 @@ import {
 import { Input } from '@/components/common/Input';
 import { Container } from '@/components/layout/Container';
 import { cn } from '@/lib/utils';
+import Link from 'next/link';
 
 const REGIONS = [
   '서울',
@@ -44,6 +48,42 @@ const REGIONS = [
 ];
 
 export default function ContactForm() {
+  const [hospitalName, setHospitalName] = useState('');
+  const [managerName, setManagerName] = useState('');
+  const [phone, setPhone] = useState('');
+  const [region, setRegion] = useState<string | null>(null);
+  const [consent, setConsent] = useState(false);
+  const [alertOpen, setAlertOpen] = useState(false);
+  const [alertTitle, setAlertTitle] = useState('');
+  const [alertMessage, setAlertMessage] = useState('');
+
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const missing: string[] = [];
+    if (!hospitalName.trim()) missing.push('병원명');
+    if (!managerName.trim()) missing.push('담당자명');
+    if (!phone.trim()) missing.push('연락처');
+    if (!region) missing.push('지역');
+    if (!consent) missing.push('개인정보 수집 및 이용 동의');
+
+    if (missing.length > 0) {
+      setAlertTitle('입력을 확인해 주세요');
+      setAlertMessage(`${missing.join(', ')} 항목을 입력(선택)해 주세요.`);
+      setAlertOpen(true);
+      return;
+    }
+
+    setAlertTitle('신청이 접수되었습니다');
+    setAlertMessage('빠른 시일 내에 담당자가 연락드리겠습니다.');
+    setAlertOpen(true);
+    setHospitalName('');
+    setManagerName('');
+    setPhone('');
+    setRegion(null);
+    setConsent(false);
+  };
+
   return (
     <section className="relative overflow-hidden">
       <div aria-hidden className="absolute inset-0 -z-10">
@@ -70,28 +110,41 @@ export default function ContactForm() {
               </h2>
             </div>
             <p className="text-body leading-[1.7] text-white sm:text-[17px]">
-              시·도별 2곳이 차면 마감됩니다.
+              시·도별 1곳이 차면 마감됩니다.
               <br />
               상담 신청을 남겨 주시면 바로 연락드리겠습니다.
             </p>
           </div>
 
-          <div className="w-full max-w-95.25 overflow-hidden rounded-[15px] border border-white/20 bg-white shadow-[0px_0px_2.5px_0px_rgba(69,104,137,0.2)]">
+          <div className="order-2 mx-auto w-full overflow-hidden rounded-[15px] border border-white/20 bg-white shadow-[0px_0px_2.5px_0px_rgba(69,104,137,0.2)] lg:order-1 lg:mx-0 lg:max-w-95.25">
             <div className="flex flex-col items-center gap-1 bg-accent-bg px-6 py-7">
-              <p className="text-h4 font-bold text-accent">첫 1개월 0원</p>
-              <p className="text-body font-bold text-text-sub line-through">
-                월 200,000원
+              <p className="text-h3 font-bold text-accent">월 200,000원</p>
+              <p className="text-body font-bold text-text-sub">
+                기본 10개 기사 + 첫 달만 기사 3개 무료
               </p>
             </div>
             <hr className="border-divider-default" />
-            <ul className="list-disc px-10 py-6 text-[19px] font-medium tracking-[-0.2px] text-text-sub">
-              <li>1개월 이후 월 200,000원</li>
-              <li>기사 추가 의뢰 시 건당 10,000원 별도</li>
+            <ul className="list-disc px-10 py-6 text-[0.9rem] font-medium tracking-[-0.2px] text-text-sub">
+              <li>기사 의뢰 시 건당 10,000원 추가</li>
             </ul>
           </div>
+
+          <Link
+            href="tel:1588-2329"
+            className="order-1 flex w-fit flex-col gap-2 lg:gap-3 text-white lg:order-2"
+          >
+            <span className="text-h5 font-bold">전화 문의</span>
+            <span className="text-h1 font-bold text-white lg:text-[4rem]">
+              1588-2329
+            </span>
+          </Link>
         </div>
 
-        <form className="flex w-full flex-col gap-5 rounded-[20px] bg-white px-6 py-8 shadow-[0px_0px_2.5px_0px_rgba(69,104,137,0.2)] sm:px-8 lg:w-129.25 lg:shrink-0 lg:py-10">
+        <form
+          noValidate
+          onSubmit={handleSubmit}
+          className="flex w-full flex-col gap-5 rounded-[20px] bg-white px-6 py-8 shadow-[0px_0px_2.5px_0px_rgba(69,104,137,0.2)] sm:px-8 lg:w-129.25 lg:shrink-0 lg:py-10"
+        >
           <div className="flex flex-col gap-5">
             <label className="flex flex-col gap-1.5">
               <span className="text-body font-semibold text-black">
@@ -101,7 +154,8 @@ export default function ContactForm() {
                 name="hospitalName"
                 size="large"
                 placeholder="병원명을 입력해 주세요"
-                required
+                value={hospitalName}
+                onChange={(event) => setHospitalName(event.target.value)}
               />
             </label>
 
@@ -113,7 +167,8 @@ export default function ContactForm() {
                 name="managerName"
                 size="large"
                 placeholder="담당자명을 입력해 주세요"
-                required
+                value={managerName}
+                onChange={(event) => setManagerName(event.target.value)}
               />
             </label>
 
@@ -124,9 +179,13 @@ export default function ContactForm() {
               <Input
                 name="phone"
                 type="tel"
+                inputMode="numeric"
                 size="large"
                 placeholder="010-0000-0000"
-                required
+                value={phone}
+                onChange={(event) =>
+                  setPhone(event.target.value.replace(/[^0-9]/g, ''))
+                }
               />
             </label>
 
@@ -134,7 +193,7 @@ export default function ContactForm() {
               <span className="text-body font-semibold text-black">
                 지역
               </span>
-              <Dropdown name="region" required>
+              <Dropdown name="region" value={region} onValueChange={setRegion}>
                 <DropdownTrigger className="h-12 w-full">
                   <DropdownValue placeholder="시·도를 선택해 주세요" />
                 </DropdownTrigger>
@@ -151,7 +210,8 @@ export default function ContactForm() {
             <div className="flex items-center justify-between">
               <CheckBox
                 name="privacyConsent"
-                required
+                checked={consent}
+                onCheckedChange={setConsent}
                 label={
                   <span className="text-small font-bold text-black">
                     개인정보 수집 및 이용 동의
@@ -182,9 +242,9 @@ export default function ContactForm() {
                         2. 수집 및 이용 목적
                       </h3>
                       <p>
-                        캔서뉴스 &apos;한 달 0원&apos; 캠페인 참여 신청 접수
-                        및 상담, 시·도별 참여 가능 여부(선점 현황) 확인,
-                        상담원 배정 및 유선·문자 안내
+                        캔서뉴스 &apos;암요양병원 소개기사&apos; 캠페인 참여
+                        신청 접수 및 상담, 시·도별 참여 가능 여부(선점 현황)
+                        확인, 상담원 배정 및 유선·문자 안내
                       </p>
                     </section>
                     <section className="flex flex-col gap-1">
@@ -211,7 +271,7 @@ export default function ContactForm() {
                     <DialogClose
                       className={cn(
                         buttonVariants({ variant: 'accent', size: 'large' }),
-                        'w-full'
+                        'size-auto w-full'
                       )}
                     >
                       확인
@@ -232,6 +292,28 @@ export default function ContactForm() {
             신청하기
           </Button>
         </form>
+
+        <Dialog open={alertOpen} onOpenChange={setAlertOpen}>
+          <DialogContent className="relative w-full max-w-100">
+            <DialogClose
+              aria-label="닫기"
+              className="absolute top-6 right-6 flex size-7 shrink-0 cursor-pointer items-center justify-center text-h4 leading-none text-text-sub"
+            >
+              <span aria-hidden>&times;</span>
+            </DialogClose>
+            <DialogHeader title={alertTitle} description={alertMessage} />
+            <DialogFooter>
+              <DialogClose
+                className={cn(
+                  buttonVariants({ variant: 'accent', size: 'large' }),
+                  'size-auto w-full'
+                )}
+              >
+                확인
+              </DialogClose>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </Container>
     </section>
   );

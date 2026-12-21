@@ -37,7 +37,7 @@ const STEPS = [
 export default function ProcessSteps() {
   return (
     <section className="border-b border-border-default bg-white py-8 sm:py-10 lg:py-10">
-      <Container className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      <Container className="grid grid-cols-1 gap-12 sm:grid-cols-2 sm:gap-8 lg:grid-cols-4 lg:gap-6">
         {STEPS.map((item) => (
           <div key={item.step} className="flex items-center gap-4">
             <span
@@ -59,7 +59,7 @@ export default function ProcessSteps() {
               <span className="text-small font-bold tracking-[-0.02em] text-primary">
                 {item.step}
               </span>
-              <span className="text-h6 font-semibold text-black/70">
+              <span className="text-h5 font-semibold text-black/70 sm:text-h6">
                 {item.title}
               </span>
             </span>

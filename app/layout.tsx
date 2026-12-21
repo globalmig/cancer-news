@@ -34,7 +34,7 @@ export const metadata: Metadata = {
     siteName: "캔서뉴스",
     images: [
       {
-        url: "/images/og_image.jpg",
+        url: "/images/og_image.png",
         width: 1200,
         height: 630,
         alt: "캔서뉴스 암요양병원 무료 기사 게재 캠페인",

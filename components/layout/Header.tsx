@@ -29,7 +29,7 @@ export default function Header() {
           href="https://cancernews.kr"
           target="_blank"
           rel="noreferrer"
-          className="text-[11px] font-bold whitespace-nowrap text-accent underline-offset-2 hover:underline sm:text-small"
+          className="text-[11px] font-bold whitespace-nowrap text-[#02285D] underline-offset-2 hover:underline sm:text-small"
         >
           cancernews.kr
         </Link>

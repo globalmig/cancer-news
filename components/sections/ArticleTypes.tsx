@@ -1,5 +1,3 @@
-import Image from 'next/image';
-
 import { Container } from '@/components/layout/Container';
 
 const ARTICLE_TYPES = [
@@ -25,21 +23,16 @@ const ARTICLE_TYPES = [
 
 export default function ArticleTypes() {
   return (
-    <section className="relative overflow-hidden bg-white py-12 sm:py-16 lg:py-20">
-      <div aria-hidden className="absolute inset-0 -z-10">
-        <Image
-          src="/images/article-types-bg.png"
-          alt=""
-          fill
-          quality={90}
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
+    <section className="relative overflow-hidden bg-white bg-[url('/images/article-types-bg.png')] bg-cover bg-center bg-no-repeat py-12 sm:py-16 lg:py-20">
       <Container className="relative flex flex-col gap-10 lg:gap-12">
-        <h2 className="text-h4 font-bold tracking-[0.45px] text-text-default sm:text-h3 lg:text-[24px]">
-          이런 기사로 소개해 드립니다.
-        </h2>
+        <div className="flex flex-col gap-2">
+          <h2 className="text-h4 font-bold tracking-[0.45px] text-text-default sm:text-h3 lg:text-[24px]">
+            이런 기사 소개해 드립니다.
+          </h2>
+          <p className="text-body text-text-sub sm:text-[18px]">
+            다양한 기사로 네이버 우선순위로 보여지게 해드립니다.
+          </p>
+        </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-4">
           {ARTICLE_TYPES.map((item) => (

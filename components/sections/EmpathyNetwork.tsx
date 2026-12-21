@@ -10,13 +10,13 @@ const STATS = [
   },
   {
     icon: '/icons/icon-talk.svg',
-    value: '324명',
+    value: '330명',
     label: '오픈 단체톡방',
   },
   {
     icon: '/icons/icon-share.svg',
     value: '약 300곳',
-    label: '기사 공유망 (검토중)',
+    label: '기사 공유망',
   },
 ];
 
@@ -48,7 +48,7 @@ export default function EmpathyNetwork() {
                   <Image src={stat.icon} alt="" width={25} height={26} aria-hidden />
                 </span>
                 <span className="flex flex-col">
-                  <span className="text-h5 font-bold tracking-[-0.35px] text-primary">
+                  <span className="text-h3 font-bold tracking-[-0.35px] text-primary">
                     {stat.value}
                   </span>
                   <span className="text-body text-black/70">{stat.label}</span>

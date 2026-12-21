@@ -55,7 +55,7 @@ export default function ExpectedEffect() {
                 <li
                   key={item.number}
                   className={cn(
-                    'flex flex-col gap-2 border-t border-secondary/30 px-0 py-6 transition-colors duration-500 last:border-b sm:px-6',
+                    'flex flex-col gap-2 border-t border-secondary/30 py-6 pl-4 transition-colors duration-500 last:border-b sm:pl-6',
                     isActive && 'bg-secondary-bg/50'
                   )}
                 >

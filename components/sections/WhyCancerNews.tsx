@@ -5,20 +5,18 @@ import { Container } from '@/components/layout/Container';
 const REASONS = [
   {
     image: '/images/why-card-1.png',
-    title: '암 전문 매체',
-    description:
-      '매체의 주 독자층은 암 환우와 보호자입니다.\n꼭 필요한 사람에게 정보가 닿습니다.',
+    title: '암병원 탐방',
+    description: '요양병원을 직접 찾아가\n시설과 치료 환경을 생생하게 전합니다.',
   },
   {
     image: '/images/why-card-2.png',
-    title: '언론 기사 형식',
-    description: '병원 소식을 기사로 전해\n광고보다 거부감이 적습니다.',
+    title: '최신 암뉴스',
+    description: '최신 암 치료·건강 정보를\n빠르고 정확하게 전해드립니다.',
   },
   {
     image: '/images/why-card-3.png',
-    title: '병원 일손 최소화',
-    description:
-      '소식과 사진만 주시면 기획·작성·편집은\n저희가 직접 해드립니다.',
+    title: '환우 이야기',
+    description: '환우와 보호자의 치료 경험을\n진솔하게 담아 전합니다.',
   },
 ];
 
@@ -36,8 +34,7 @@ export default function WhyCancerNews() {
             환우에게 신뢰를 전합니다.
           </h2>
           <p className="text-body leading-[1.7] text-text-sub sm:text-[18px]">
-            한 달동안 무료로 지원해드리고 있습니다. 결과를 확인한 뒤
-            결정하세요.
+            첫 계약시 기사 3건을 무료로 추가 작성해 드립니다. 결과를 확인한 뒤 결정하세요.
           </p>
         </div>
 
@@ -45,16 +42,16 @@ export default function WhyCancerNews() {
           {REASONS.map((reason) => (
             <article
               key={reason.title}
-              className="flex flex-col overflow-hidden rounded-[20px] border border-border-default bg-white"
+              className="group flex flex-col overflow-hidden rounded-[20px] border border-border-default bg-white"
             >
-              <div className="relative aspect-4/3 w-full">
+              <div className="relative aspect-4/3 w-full overflow-hidden">
                 <Image
                   src={reason.image}
                   alt={reason.title}
                   fill
                   quality={90}
                   sizes="(min-width: 640px) 33vw, 90vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-300 group-hover:scale-110"
                 />
               </div>
               <div className="flex flex-col gap-2 p-6">

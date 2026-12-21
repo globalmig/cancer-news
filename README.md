@@ -16,7 +16,6 @@ app/                 라우트, 전역 스타일(globals.css)
 components/
   common/             프로젝트 어디서나 쓰는 공통 UI 컴포넌트 (아래 참고)
   layout/             Header/Footer/Sidebar 등 레이아웃 컴포넌트
-apis/                 백엔드 요청 모듈 (apis/_README.md 참고)
 hooks/                공통 커스텀 훅 (예: usePagination)
 lib/                  utils.ts 등 범용 유틸 (cn 헬퍼 등)
 constants/, types/    공통 상수·타입 (현재 비어 있음, 필요할 때 추가)
@@ -33,7 +32,6 @@ Badge, Button, CheckBox, Dialog, Dropdown, FileUpload, Input, Pagination, RadioG
 
 ## 그 외 참고 문서
 
-- [apis/_README.md](apis/_README.md) — API 모듈 구조와 인증 흐름
 - `docs/API.md`, `docs/DESIGN_SYSTEM.md` — 아직 비어 있음, 필요할 때 채워서 사용
 
 ## 코드 스타일
