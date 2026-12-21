@@ -25,7 +25,7 @@ export default function Hero() {
           sizes="100vw"
           className="hidden object-cover sm:block sm:object-[70%_center] lg:object-[center_top]"
         />
-        <div className="absolute inset-0 bg-linear-to-l from-white/0 from-20% to-white to-85% sm:to-77%" />
+        <div className="absolute inset-0 hidden bg-linear-to-l from-white/0 from-20% to-white to-77% sm:block" />
       </div>
 
       <Container className="flex flex-col gap-5 py-40 sm:gap-6 sm:py-20 lg:py-32.5">
