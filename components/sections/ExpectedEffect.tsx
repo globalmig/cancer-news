@@ -63,7 +63,7 @@ export default function ExpectedEffect() {
                     <span
                       className={cn(
                         'text-[30px] font-bold tracking-[0.7px] transition-colors duration-500',
-                        isActive ? 'text-secondary' : 'text-secondary/40'
+                        isActive ? 'text-secondary' : 'text-secondary/20'
                       )}
                     >
                       {item.number}
@@ -75,7 +75,7 @@ export default function ExpectedEffect() {
                   <p
                     className={cn(
                       'text-body tracking-[-0.15px] transition-colors duration-500',
-                      isActive ? 'text-text-sub' : 'text-text-sub/40'
+                      isActive ? 'text-text-sub' : 'text-text-sub/20'
                     )}
                   >
                     {item.description}

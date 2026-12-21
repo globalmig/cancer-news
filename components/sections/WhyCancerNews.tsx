@@ -41,7 +41,7 @@ export default function WhyCancerNews() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3 lg:gap-8">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:gap-4">
           {REASONS.map((reason) => (
             <article
               key={reason.title}

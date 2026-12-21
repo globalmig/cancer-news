@@ -65,7 +65,7 @@ export default function Service() {
                   <span
                     className={cn(
                       'text-[30px] font-bold tracking-[0.7px] transition-colors duration-500',
-                      isActive ? 'text-white' : 'text-white/40'
+                      isActive ? 'text-white' : 'text-white/20'
                     )}
                   >
                     {item.number}
@@ -73,7 +73,7 @@ export default function Service() {
                   <span
                     className={cn(
                       'text-h5 font-semibold tracking-[-0.5px] transition-colors duration-500',
-                      isActive ? 'text-white' : 'text-white/40'
+                      isActive ? 'text-white' : 'text-white/20'
                     )}
                   >
                     {item.title}
@@ -82,7 +82,7 @@ export default function Service() {
                 <p
                   className={cn(
                     'text-body tracking-[-0.15px] transition-colors duration-500',
-                    isActive ? 'text-white/80' : 'text-white/40'
+                    isActive ? 'text-white/80' : 'text-white/20'
                   )}
                 >
                   {item.description}
