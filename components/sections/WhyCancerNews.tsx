@@ -22,15 +22,15 @@ const REASONS = [
 
 export default function WhyCancerNews() {
   return (
-    <section className="bg-bg-light py-12 sm:py-16 lg:py-20">
+    <section className="bg-bg-light py-20">
       <Container className="flex flex-col gap-10 lg:gap-12">
         <div className="flex flex-col items-center gap-3 text-center">
           <p className="text-small font-bold tracking-[0.45px] text-secondary">
             WHY CANCER NEWS
           </p>
           <h2 className="text-h3 font-bold tracking-[-0.02em] text-text-default sm:text-h2 lg:text-[43px] lg:leading-13.5">
-            광고 대신 기사로,
-            <br />
+            광고 대신 기사로,{' '}
+            <br className="hidden sm:block" />
             환우에게 신뢰를 전합니다.
           </h2>
           <p className="text-body leading-[1.7] text-text-sub sm:text-[18px]">
@@ -42,9 +42,9 @@ export default function WhyCancerNews() {
           {REASONS.map((reason) => (
             <article
               key={reason.title}
-              className="group flex flex-col overflow-hidden rounded-[20px] border border-border-default bg-white"
+              className="group flex flex-col overflow-hidden rounded-[14px] border border-border-default bg-white sm:rounded-[20px]"
             >
-              <div className="relative aspect-4/3 w-full overflow-hidden">
+              <div className="relative aspect-16/9 w-full overflow-hidden sm:aspect-4/3">
                 <Image
                   src={reason.image}
                   alt={reason.title}
@@ -54,7 +54,7 @@ export default function WhyCancerNews() {
                   className="object-cover transition-transform duration-300 group-hover:scale-110"
                 />
               </div>
-              <div className="flex flex-col gap-2 p-6">
+              <div className="flex flex-col gap-2 p-5 sm:p-6">
                 <h3 className="text-h5 font-bold text-text-default">
                   {reason.title}
                 </h3>

@@ -95,10 +95,10 @@ export default function ContactForm() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-primary-deep/80" />
+        <div className="absolute inset-0 bg-primary-deep/90 sm:bg-primary-deep/80" />
       </div>
 
-      <Container className="flex flex-col gap-12 py-14 sm:py-20 lg:flex-row lg:items-start lg:justify-between lg:gap-10 lg:py-25">
+      <Container className="flex flex-col gap-6 py-20 sm:gap-8 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
         <div className="flex flex-col gap-10 lg:gap-12">
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-3">
@@ -110,7 +110,7 @@ export default function ContactForm() {
               </h2>
             </div>
             <p className="text-body leading-[1.7] text-white sm:text-[17px]">
-              시·도별 1곳이 차면 마감됩니다.
+              시·도별 1곳이 차면 마감됩니다.{' '}
               <br />
               상담 신청을 남겨 주시면 바로 연락드리겠습니다.
             </p>
@@ -133,9 +133,19 @@ export default function ContactForm() {
             href="tel:1588-2329"
             className="order-1 flex w-fit flex-col gap-2 lg:gap-3 text-white lg:order-2"
           >
-            <span className="text-h5 font-bold">전화 문의</span>
-            <span className="text-h1 font-bold text-white lg:text-[4rem]">
-              1588-2329
+            <span className="hidden text-h5 font-bold sm:block">전화 문의</span>
+            <span className="flex items-center gap-2">
+              <Image
+                src="/icons/icon-tel.svg"
+                alt=""
+                width={40}
+                height={40}
+                aria-hidden
+                className="shrink-0 sm:hidden"
+              />
+              <span className="text-h2 font-bold text-white sm:text-h1 lg:text-[4rem]">
+                1588-2329
+              </span>
             </span>
           </Link>
         </div>

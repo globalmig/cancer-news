@@ -492,7 +492,7 @@ import { FileUploadItem } from '@/components/common/FileUpload';
   errorMessage={
     <>
       등록 가능한 파일 용량을 초과했어요.
-      <br />
+       <br />
       이미지는 파일당 최대 5MB까지 등록할 수 있어요.
     </>
   }

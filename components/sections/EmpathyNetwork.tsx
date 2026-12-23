@@ -22,7 +22,7 @@ const STATS = [
 
 export default function EmpathyNetwork() {
   return (
-    <section className="bg-white py-12 sm:py-16 lg:py-20">
+    <section className="bg-white py-20">
       <Container className="flex flex-col items-center gap-10 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
         <div className="flex w-full flex-col gap-10 lg:max-w-127.25 lg:gap-12">
           <div className="flex flex-col gap-3">
@@ -58,7 +58,7 @@ export default function EmpathyNetwork() {
           </ul>
         </div>
 
-        <div className="relative aspect-4/3 w-full max-w-127.25 overflow-hidden rounded-[20px] sm:aspect-16/10 lg:aspect-407/511 lg:w-101.75 lg:shrink-0">
+        <div className="relative aspect-4/3 w-full max-w-127.25 overflow-hidden rounded-[14px] sm:aspect-16/10 sm:rounded-[20px] lg:aspect-407/511 lg:w-101.75 lg:shrink-0">
           <Image
             src="/images/about-photo.png"
             alt="암 환우와 보호자가 함께 신문을 읽는 모습"

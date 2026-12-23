@@ -33,15 +33,15 @@ export default function ExpectedEffect() {
   const activeIndex = useAutoRotate(EFFECTS.length);
 
   return (
-    <section className="bg-white py-12 sm:py-16 lg:py-20">
+    <section className="bg-white py-20">
       <Container className="flex flex-col gap-10 lg:gap-12">
         <div className="flex flex-col items-center gap-3 text-center">
           <p className="text-small font-bold tracking-[0.45px] text-secondary">
             EXPECTED EFFECT
           </p>
           <h2 className="text-h3 font-bold tracking-[-0.02em] text-text-default sm:text-h2 lg:text-[43px] lg:leading-13.5">
-            원장님 병원에
-            <br />
+            원장님 병원에{' '}
+            <br className="hidden sm:block" />
             이러한 변화가 생깁니다.
           </h2>
         </div>
@@ -55,14 +55,14 @@ export default function ExpectedEffect() {
                 <li
                   key={item.number}
                   className={cn(
-                    'flex flex-col gap-2 border-t border-secondary/30 py-6 pl-4 transition-colors duration-500 last:border-b sm:pl-6',
+                    'flex flex-col gap-2 border-t border-secondary/30 py-7 pl-3 transition-colors duration-500 last:border-b sm:py-6 sm:pl-6',
                     isActive && 'bg-secondary-bg/50'
                   )}
                 >
-                  <div className="flex items-baseline gap-4">
+                  <div className="flex items-baseline gap-3 sm:gap-4">
                     <span
                       className={cn(
-                        'text-[30px] font-bold tracking-[0.7px] transition-colors duration-500',
+                        'text-[22px] font-bold tracking-[0.7px] transition-colors duration-500 sm:text-[26px] lg:text-[30px]',
                         isActive ? 'text-secondary' : 'text-secondary/20'
                       )}
                     >
@@ -85,7 +85,7 @@ export default function ExpectedEffect() {
             })}
           </ul>
 
-          <div className="relative aspect-4/3 w-full overflow-hidden rounded-[20px] sm:aspect-16/10 lg:aspect-462/608 lg:w-115.5 lg:shrink-0">
+          <div className="relative aspect-4/3 w-full overflow-hidden rounded-[14px] sm:aspect-16/10 sm:rounded-[20px] lg:aspect-462/608 lg:w-115.5 lg:shrink-0">
             <Image
               src="/images/expected-effect.jpg"
               alt="의료진과 환자가 상담하는 모습"

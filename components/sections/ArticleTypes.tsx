@@ -23,7 +23,7 @@ const ARTICLE_TYPES = [
 
 export default function ArticleTypes() {
   return (
-    <section className="relative overflow-hidden bg-white bg-[url('/images/article-types-bg.png')] bg-cover bg-center bg-no-repeat py-12 sm:py-16 lg:py-20">
+    <section className="relative overflow-hidden bg-white bg-[url('/images/article-types-bg.png')] bg-cover bg-center bg-no-repeat py-20">
       <Container className="relative flex flex-col gap-10 lg:gap-12">
         <div className="flex flex-col gap-2">
           <h2 className="text-h4 font-bold tracking-[0.45px] text-text-default sm:text-h3 lg:text-[24px]">
@@ -38,7 +38,7 @@ export default function ArticleTypes() {
           {ARTICLE_TYPES.map((item) => (
             <article
               key={item.title}
-              className="flex flex-col gap-4 rounded-[20px] border border-border-default bg-white p-5"
+              className="flex flex-col gap-3 rounded-[14px] border border-border-default bg-white p-4 sm:gap-4 sm:rounded-[20px] sm:p-5"
             >
               <span className="w-fit rounded-full bg-bg-light px-4 py-1.5 text-small font-medium text-primary">
                 {item.tag}
